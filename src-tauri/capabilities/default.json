@@ -1,0 +1,102 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for ToneClaw",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-execute",
+    "shell:allow-spawn",
+    "core:window:allow-start-dragging",
+    "dialog:default",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        { "name": "binaries/picoclaw",     "sidecar": true, "args": true },
+        { "name": "binaries/himalaya",     "sidecar": true, "args": true },
+        { "name": "binaries/vja",          "sidecar": true, "args": true },
+        { "name": "binaries/gogcli",       "sidecar": true, "args": true },
+        { "name": "binaries/minirag",      "sidecar": true, "args": true },
+        { "name": "binaries/dpdispatcher", "sidecar": true, "args": true },
+        { "name": "binaries/tuneclaw",     "sidecar": true, "args": true },
+        { "name": "binaries/ollama",       "sidecar": true, "args": true }
+      ]
+    },
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        { "name": "binaries/picoclaw",     "sidecar": true, "args": true },
+        { "name": "binaries/himalaya",     "sidecar": true, "args": true },
+        { "name": "binaries/vja",          "sidecar": true, "args": true },
+        { "name": "binaries/gogcli",       "sidecar": true, "args": true },
+        { "name": "binaries/minirag",      "sidecar": true, "args": true },
+        { "name": "binaries/dpdispatcher", "sidecar": true, "args": true },
+        { "name": "binaries/tuneclaw",     "sidecar": true, "args": true },
+        { "name": "binaries/ollama",       "sidecar": true, "args": true }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read-dir",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read-text-file",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-read",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-write-text-file",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-exists",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-stat",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    },
+    {
+      "identifier": "fs:allow-open",
+      "allow": [{ "path": "$HOME/**" }, { "path": "C:\\**" }],
+      "deny": [
+        { "path": "C:\\Windows\\**" },
+        { "path": "C:\\Program Files\\**" },
+        { "path": "C:\\Program Files (x86)\\**" }
+      ]
+    }
+  ]
+}

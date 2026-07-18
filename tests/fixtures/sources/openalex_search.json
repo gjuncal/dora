@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "id": "https://openalex.org/W4321",
+      "doi": "https://doi.org/10.1021/acs.est.0c01234",
+      "title": "PFOA adsorption on Ti3C2Tx MXene: mechanism and capacity",
+      "display_name": "PFOA adsorption on Ti3C2Tx MXene: mechanism and capacity",
+      "publication_year": 2023,
+      "type": "article",
+      "language": "en",
+      "primary_location": {
+        "source": {"display_name": "Environmental Science & Technology"},
+        "landing_page_url": "https://pubs.acs.org/doi/10.1021/acs.est.0c01234"
+      },
+      "authorships": [
+        {"author": {"display_name": "J. Silva"}},
+        {"author": {"display_name": "R. Costa"}}
+      ],
+      "abstract_inverted_index": {
+        "We": [0],
+        "study": [1],
+        "PFOA": [2],
+        "removal": [3],
+        "by": [4],
+        "MXene": [5]
+      }
+    },
+    {
+      "id": "https://openalex.org/W9999",
+      "doi": "https://doi.org/10.9999/unique.new.study",
+      "title": "UiO-66-NH2 functionalization for anion capture",
+      "publication_year": 2021,
+      "type": "article",
+      "primary_location": {"source": {"display_name": "Journal of Materials Chemistry A"}},
+      "authorships": [{"author": {"display_name": "A. Nunes"}}],
+      "abstract_inverted_index": null
+    }
+  ]
+}

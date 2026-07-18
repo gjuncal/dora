@@ -1,0 +1,852 @@
+{
+  "version": "1.5",
+  "policy": {
+    "safe": ["file_read", "git_diff", "run_tests", "rag_search", "web_search", "web_fetch", "task_list", "calendar_list", "email_list", "email_draft", "project_report", "data_read", "data_stats", "fs_scan", "fs_plan", "git_status", "repo_search", "pdf_extract", "doc_compare"],
+    "needs_approval": ["file_write", "shell", "excel_create", "word_create", "task_create", "apply_patch", "email_send", "task_update", "data_plot", "fs_apply", "fs_undo", "git_branch", "git_commit", "excel_edit", "word_edit"],
+    "blocked_path_prefixes": [
+      "c:/windows",
+      "c:/program files",
+      "c:/program files (x86)",
+      "/etc",
+      "/proc",
+      "/sys",
+      "/dev"
+    ],
+    "blocked_shell_pattern": "(rm\\s+-rf\\s+/|rm\\s+-rf\\s+\\*|del\\s+/f\\s+/s\\s+/q\\s+c:\\\\|format\\s+c|shutdown|reboot|mkfs|:\\(\\)\\{:)",
+    "risk": {
+      "file_read": { "category": "read", "reversible": true, "scope_type": "path" },
+      "git_diff": { "category": "read", "reversible": true, "scope_type": "none" },
+      "run_tests": { "category": "shell", "reversible": true, "scope_type": "none" },
+      "rag_search": { "category": "read", "reversible": true, "scope_type": "none" },
+      "web_search": { "category": "network", "reversible": true, "scope_type": "domain" },
+      "web_fetch": { "category": "network", "reversible": true, "scope_type": "domain" },
+      "task_list": { "category": "network", "reversible": true, "scope_type": "none" },
+      "calendar_list": { "category": "network", "reversible": true, "scope_type": "none" },
+      "email_list": { "category": "network", "reversible": true, "scope_type": "none" },
+      "file_write": { "category": "write_scoped", "reversible": false, "scope_type": "path" },
+      "shell": { "category": "shell", "reversible": false, "scope_type": "none" },
+      "excel_create": { "category": "write_scoped", "reversible": false, "scope_type": "path" },
+      "word_create": { "category": "write_scoped", "reversible": false, "scope_type": "path" },
+      "task_create": { "category": "network", "reversible": false, "scope_type": "none" },
+      "apply_patch": { "category": "write_scoped", "reversible": false, "scope_type": "path" },
+      "email_draft": { "category": "write_scoped", "reversible": true, "scope_type": "path" },
+      "email_send": { "category": "email_send", "reversible": false, "scope_type": "none" },
+      "task_update": { "category": "network", "reversible": false, "scope_type": "none" },
+      "project_report": { "category": "network", "reversible": true, "scope_type": "none" },
+      "data_read": { "category": "read", "reversible": true, "scope_type": "path" },
+      "data_stats": { "category": "read", "reversible": true, "scope_type": "path" },
+      "data_plot": { "category": "write_scoped", "reversible": false, "scope_type": "path" },
+      "fs_scan": { "category": "read", "reversible": true, "scope_type": "path" },
+      "fs_plan": { "category": "read", "reversible": true, "scope_type": "path" },
+      "fs_apply": { "category": "write_scoped", "reversible": true, "scope_type": "path" },
+      "fs_undo": { "category": "write_scoped", "reversible": true, "scope_type": "path" },
+      "git_status": { "category": "read", "reversible": true, "scope_type": "none" },
+      "repo_search": { "category": "read", "reversible": true, "scope_type": "path" },
+      "git_branch": { "category": "write_scoped", "reversible": true, "scope_type": "none" },
+      "git_commit": { "category": "write_scoped", "reversible": false, "scope_type": "none" },
+      "pdf_extract": { "category": "read", "reversible": true, "scope_type": "path" },
+      "doc_compare": { "category": "read", "reversible": true, "scope_type": "path" },
+      "excel_edit": { "category": "write_scoped", "reversible": false, "scope_type": "path" },
+      "word_edit": { "category": "write_scoped", "reversible": false, "scope_type": "path" }
+    }
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "file_read",
+        "description": "Read the contents of a file at the given path. Returns file content as text.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Absolute or relative path to the file to read."
+            }
+          },
+          "required": ["path"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "file_write",
+        "description": "Write content to a file at the given path. Creates the file if it does not exist. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Absolute or relative path to the file to write."
+            },
+            "content": {
+              "type": "string",
+              "description": "Text content to write to the file."
+            }
+          },
+          "required": ["path", "content"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "shell",
+        "description": "Execute a shell command and return its stdout/stderr. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "description": "Shell command to execute."
+            },
+            "cwd": {
+              "type": "string",
+              "description": "Working directory for the command. Defaults to project root."
+            },
+            "timeout": {
+              "type": "integer",
+              "description": "Timeout in seconds. Default: 30.",
+              "default": 30
+            }
+          },
+          "required": ["command"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "git_diff",
+        "description": "Show git diff for the current repository. Returns changed files and their diffs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "staged": {
+              "type": "boolean",
+              "description": "If true, show staged changes only.",
+              "default": false
+            },
+            "name_only": {
+              "type": "boolean",
+              "description": "If true, show only file names, not full diff.",
+              "default": false
+            },
+            "base": {
+              "type": "string",
+              "description": "Base commit/branch to diff against."
+            },
+            "max_lines": {
+              "type": "integer",
+              "description": "Maximum number of diff lines to return.",
+              "default": 500
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "run_tests",
+        "description": "Run the test suite for the project and return results.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "framework": {
+              "type": "string",
+              "description": "Test framework to use (pytest, jest, cargo, etc.)."
+            },
+            "command": {
+              "type": "string",
+              "description": "Custom test command to run instead of framework default."
+            },
+            "timeout": {
+              "type": "integer",
+              "description": "Timeout in seconds.",
+              "default": 120
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "apply_patch",
+        "description": "Apply a unified diff patch to the codebase. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "patch": {
+              "type": "string",
+              "description": "Unified diff patch text to apply."
+            },
+            "validate": {
+              "type": "boolean",
+              "description": "If true, dry-run only — do not write changes.",
+              "default": false
+            },
+            "timeout": {
+              "type": "integer",
+              "description": "Timeout in seconds.",
+              "default": 30
+            }
+          },
+          "required": ["patch"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "rag_search",
+        "description": "Search the local knowledge base (RAG) for relevant documents matching a query.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query text."
+            },
+            "top_k": {
+              "type": "integer",
+              "description": "Number of results to return.",
+              "default": 3
+            }
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "Search the live web through the configured free SearXNG provider. Returns titles, URLs, snippets, engines, and optional dates.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Web search query."
+            },
+            "max_results": {
+              "type": "integer",
+              "description": "Maximum number of search results to return, 1-10.",
+              "default": 5
+            },
+            "categories": {
+              "type": "string",
+              "description": "Optional SearXNG categories such as general, news, science, or it.",
+              "default": "general"
+            },
+            "language": {
+              "type": "string",
+              "description": "Optional SearXNG language code, such as en, pt-BR, or all."
+            },
+            "time_range": {
+              "type": "string",
+              "description": "Optional recency filter: day, week, month, or year."
+            }
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "web_fetch",
+        "description": "Fetch and extract readable text from a public web URL, preferring Scrapling when available. Use after web_search when a source must be inspected.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public http or https URL to fetch."
+            },
+            "max_chars": {
+              "type": "integer",
+              "description": "Maximum extracted characters to return.",
+              "default": 12000
+            }
+          },
+          "required": ["url"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "task_list",
+        "description": "List tasks from the task manager (vja). Returns current task list.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "filter": {
+              "type": "string",
+              "description": "Optional filter string to narrow results."
+            },
+            "project_id": {
+              "type": "string",
+              "description": "Optional Vikunja project id to scope the task list."
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "task_create",
+        "description": "Create a new task in the task manager. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Title of the task to create."
+            },
+            "due": {
+              "type": "string",
+              "description": "Due date in YYYY-MM-DD format."
+            },
+            "priority": {
+              "type": "integer",
+              "description": "Priority (1=highest, 5=lowest).",
+              "default": 3
+            },
+            "project_id": {
+              "type": "string",
+              "description": "Vikunja project id where the task should be created."
+            },
+            "description": {
+              "type": "string",
+              "description": "Optional longer description for the task."
+            },
+            "due_date": {
+              "type": "string",
+              "description": "Due date in ISO-8601 or YYYY-MM-DD format."
+            }
+          },
+          "required": ["title"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "calendar_list",
+        "description": "List upcoming calendar events.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "integer",
+              "description": "Number of days ahead to look.",
+              "default": 7
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "email_list",
+        "description": "List recent emails from the inbox.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Maximum number of emails to return.",
+              "default": 10
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "excel_create",
+        "description": "Create an Excel (.xlsx) file with the given data. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Output file path (must end in .xlsx)."
+            },
+            "rows": {
+              "type": "array",
+              "description": "Array of row arrays for the first/only sheet.",
+              "items": {
+                "type": "array"
+              }
+            },
+            "sheet": {
+              "type": "string",
+              "description": "Sheet name.",
+              "default": "Sheet1"
+            }
+          },
+          "required": ["path", "rows"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "word_create",
+        "description": "Create a Word (.docx) document with the given content. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Output file path (must end in .docx)."
+            },
+            "content": {
+              "type": "string",
+              "description": "Document content in plain text or markdown."
+            }
+          },
+          "required": ["path", "content"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "pdf_extract",
+        "description": "Extract text from a PDF, per page, with metadata, a confidence score, and a needs_ocr flag for scanned/image-only pages.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Path to the PDF file."
+            }
+          },
+          "required": ["path"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "excel_edit",
+        "description": "Edit an existing Excel (.xlsx) file in place using declarative operations (set_cell, add_row, replace_text). Formatting of untouched cells is preserved. A backup of the original is always written to <path>.bak before saving. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Path to the existing .xlsx file to edit."
+            },
+            "operations": {
+              "type": "array",
+              "description": "Ordered list of declarative edit operations.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "description": "Operation kind: set_cell, add_row, or replace_text.",
+                    "enum": ["set_cell", "add_row", "replace_text"]
+                  },
+                  "sheet": {
+                    "type": "string",
+                    "description": "Sheet name to operate on. Defaults to the active sheet."
+                  },
+                  "cell": {
+                    "type": "string",
+                    "description": "Cell reference for set_cell, e.g. 'B2'."
+                  },
+                  "value": {
+                    "description": "Value to write for set_cell."
+                  },
+                  "values": {
+                    "type": "array",
+                    "description": "Row values to append for add_row."
+                  },
+                  "find": {
+                    "type": "string",
+                    "description": "Substring to find for replace_text."
+                  },
+                  "replace": {
+                    "type": "string",
+                    "description": "Replacement text for replace_text."
+                  }
+                },
+                "required": ["op"]
+              }
+            }
+          },
+          "required": ["path", "operations"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "word_edit",
+        "description": "Edit an existing Word (.docx) document in place using declarative operations (replace_text, add_paragraph). A backup of the original is always written to <path>.bak before saving. Requires user approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Path to the existing .docx file to edit."
+            },
+            "operations": {
+              "type": "array",
+              "description": "Ordered list of declarative edit operations.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "description": "Operation kind: replace_text or add_paragraph.",
+                    "enum": ["replace_text", "add_paragraph"]
+                  },
+                  "find": {
+                    "type": "string",
+                    "description": "Text to find for replace_text."
+                  },
+                  "replace": {
+                    "type": "string",
+                    "description": "Replacement text for replace_text."
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "Paragraph text to append for add_paragraph."
+                  },
+                  "style": {
+                    "type": "string",
+                    "description": "Optional paragraph style name for add_paragraph."
+                  }
+                },
+                "required": ["op"]
+              }
+            }
+          },
+          "required": ["path", "operations"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "doc_compare",
+        "description": "Compare two documents (.pdf, .docx, .xlsx, .txt, or .md - or a <path>.bak backup written by excel_edit/word_edit) and return a unified textual diff plus added/removed line counts.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path_a": {
+              "type": "string",
+              "description": "Path to the first document."
+            },
+            "path_b": {
+              "type": "string",
+              "description": "Path to the second document."
+            }
+          },
+          "required": ["path_a", "path_b"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "email_draft",
+        "description": "Save a local email draft (to, subject, body). Does not send anything. Returns a draft_id to pass to email_send.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "type": "string",
+              "description": "Recipient email address."
+            },
+            "subject": {
+              "type": "string",
+              "description": "Email subject line."
+            },
+            "body": {
+              "type": "string",
+              "description": "Email body text."
+            },
+            "thread_ref": {
+              "type": "string",
+              "description": "Optional reference to the email thread being replied to."
+            }
+          },
+          "required": ["to", "body"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "email_send",
+        "description": "Send a previously saved email draft by draft_id. Requires user approval with a full to/subject/body preview. Never sends without a draft_id, and never sends the same draft twice.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "draft_id": {
+              "type": "string",
+              "description": "The draft_id returned by email_draft."
+            }
+          },
+          "required": ["draft_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "task_update",
+        "description": "Update one or more Vikunja tasks (title/priority/done/due_date, or shift due_date by N days). Requires user approval; the preview lists the exact before/after for every task.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task_ids": {
+              "type": "array",
+              "items": { "type": "integer" },
+              "description": "Vikunja task ids to update."
+            },
+            "title": {
+              "type": "string",
+              "description": "New title to set on every listed task."
+            },
+            "priority": {
+              "type": "integer",
+              "description": "New priority to set on every listed task."
+            },
+            "done": {
+              "type": "boolean",
+              "description": "Mark every listed task done/not done."
+            },
+            "due_date": {
+              "type": "string",
+              "description": "Absolute new due date (ISO-8601 or YYYY-MM-DD) for every listed task."
+            },
+            "due_date_shift_days": {
+              "type": "integer",
+              "description": "Shift each task's current due date by this many days (e.g. 7 to postpone a week). Ignored if due_date is also given."
+            }
+          },
+          "required": ["task_ids"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "project_report",
+        "description": "Generate a Markdown status report aggregating real Vikunja tasks/projects and recent chat session activity. Every line cites a real task id or session id.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "description": "Optional Vikunja project id to scope the report to."
+            }
+          },
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "data_read",
+        "description": "Read a CSV/TSV/JSON/JSONL/SQLite/XLSX dataset and return its inferred schema, row count, and a sample of rows. Use this before data_stats/data_plot to see what columns exist.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": { "type": "string", "description": "Path to the dataset file." },
+            "format": { "type": "string", "description": "Optional explicit format (csv, tsv, json, jsonl, sqlite, xlsx). Inferred from the file extension when omitted." },
+            "sample_rows": { "type": "integer", "description": "Number of sample rows to include.", "default": 10 },
+            "table": { "type": "string", "description": "SQLite table name (defaults to the first table found)." },
+            "sheet": { "type": "string", "description": "XLSX sheet name (defaults to the active sheet)." },
+            "max_rows": { "type": "integer", "description": "Optional cap on rows read, for very large files." }
+          },
+          "required": ["path"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "data_stats",
+        "description": "Compute per-column statistics for a CSV/TSV/JSON/JSONL/SQLite/XLSX dataset: counts, nulls, distinct values, and for numeric columns min/max/mean/stdev plus a simple outlier count; for text columns the top values.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": { "type": "string", "description": "Path to the dataset file." },
+            "format": { "type": "string", "description": "Optional explicit format (csv, tsv, json, jsonl, sqlite, xlsx). Inferred from the file extension when omitted." },
+            "table": { "type": "string", "description": "SQLite table name (defaults to the first table found)." },
+            "sheet": { "type": "string", "description": "XLSX sheet name (defaults to the active sheet)." },
+            "max_rows": { "type": "integer", "description": "Optional cap on rows read, for very large files." }
+          },
+          "required": ["path"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "data_plot",
+        "description": "Plot two numeric columns of a dataset (CSV/TSV/JSON/JSONL/SQLite/XLSX) to a PNG or SVG file. Also writes a paired .py generator script with the extracted data embedded, so the figure can be regenerated identically later. Requires user approval since it writes a file.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": { "type": "string", "description": "Path to the source dataset file." },
+            "x_key": { "type": "string", "description": "Column name to use for the x axis." },
+            "y_key": { "type": "string", "description": "Column name to use for the y axis." },
+            "out_path": { "type": "string", "description": "Output image path (.png or .svg)." },
+            "format": { "type": "string", "description": "Optional explicit source format (csv, tsv, json, jsonl, sqlite, xlsx)." },
+            "table": { "type": "string", "description": "SQLite table name (defaults to the first table found)." },
+            "sheet": { "type": "string", "description": "XLSX sheet name (defaults to the active sheet)." },
+            "title": { "type": "string", "description": "Plot title.", "default": "Data Plot" },
+            "max_rows": { "type": "integer", "description": "Optional cap on rows read, for very large files." }
+          },
+          "required": ["path", "x_key", "y_key", "out_path"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fs_scan",
+        "description": "List files under a folder with stats (size, extension, modified time), optionally filtered by extension or name pattern. Read-only.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "root": { "type": "string", "description": "Folder to scan." },
+            "extensions": { "type": "array", "items": { "type": "string" }, "description": "Only include files with these extensions." },
+            "name_pattern": { "type": "string", "description": "Glob pattern to match file names, e.g. 'report_*.csv'." },
+            "recursive": { "type": "boolean", "description": "Recurse into subfolders.", "default": true }
+          },
+          "required": ["root"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fs_plan",
+        "description": "Generate a dry-run manifest of batch file operations (organize by extension/date, rename by pattern, compress, or delete-to-trash) WITHOUT executing them. Always call this before fs_apply so the user can review the exact list of moves first.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "root": { "type": "string", "description": "Folder to plan operations in." },
+            "action": { "type": "string", "enum": ["organize_by_extension", "organize_by_date", "rename_pattern", "compress", "delete"], "description": "Which batch operation to plan." },
+            "extensions": { "type": "array", "items": { "type": "string" }, "description": "Only include files with these extensions." },
+            "name_pattern": { "type": "string", "description": "Glob pattern to match file names." },
+            "rename_find": { "type": "string", "description": "For rename_pattern: substring to find in each file name." },
+            "rename_replace": { "type": "string", "description": "For rename_pattern: replacement substring." },
+            "compress_dest": { "type": "string", "description": "For compress: destination .zip path." }
+          },
+          "required": ["root", "action"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fs_apply",
+        "description": "Execute a manifest produced by fs_plan. Deletes are never permanent -- files go to a per-task trash folder so fs_undo can restore them. Requires user approval; the approval preview should show the full manifest.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "manifest_id": { "type": "string", "description": "The id of a manifest previously produced by fs_plan." },
+            "confirm_large_batch": { "type": "boolean", "description": "Set true to proceed when the manifest has an unusually large number of operations.", "default": false }
+          },
+          "required": ["manifest_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fs_undo",
+        "description": "Reverse a previously-applied fs_apply manifest: moves/renames are undone and trashed files are restored to their original location. Verified by re-hashing restored files against the hash recorded at plan time.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "manifest_id": { "type": "string", "description": "The id of a manifest that was previously applied via fs_apply." }
+          },
+          "required": ["manifest_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "git_status",
+        "description": "Show the current git branch and changed/untracked files in the project. Degrades with a clear error if the project is not a git repository.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "repo_search",
+        "description": "Search the repository's text files for a regex pattern, returning matching file/line/text triples. Uses ripgrep if available, otherwise a slower pure-Python fallback.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": { "type": "string", "description": "Regular expression to search for." },
+            "path": { "type": "string", "description": "Folder to search within, relative to the project root.", "default": "." },
+            "max_results": { "type": "integer", "description": "Maximum number of matches to return.", "default": 200 }
+          },
+          "required": ["pattern"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "git_branch",
+        "description": "Create and check out a new branch named task/<task_id> for isolating this task's changes. Requires user approval. Degrades with a clear error if the project is not a git repository.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "task_id": { "type": "string", "description": "Identifier for this task; the branch will be named task/<task_id>. Letters, digits, '-' and '_' only." }
+          },
+          "required": ["task_id"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "git_commit",
+        "description": "Stage all changes and commit them with the given message, referencing the task id. Never pushes to any remote. Requires user approval. Degrades with a clear error if the project is not a git repository.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "message": { "type": "string", "description": "Commit message." },
+            "task_id": { "type": "string", "description": "Optional task identifier to reference in the commit message." }
+          },
+          "required": ["message"]
+        }
+      }
+    }
+  ]
+}

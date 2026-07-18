@@ -1,0 +1,10 @@
+model_profiles:
+  local_safe:
+    primary: ollama/default
+    fallbacks: []
+    max_cost_usd: 0
+  cheap_agent:
+    primary: openrouter/default
+    fallbacks:
+      - gemini/default
+    max_cost_usd: 0.05

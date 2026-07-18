@@ -1,0 +1,29 @@
+{
+  "error": false,
+  "count": 2,
+  "total_hits": 2,
+  "patents": [
+    {
+      "patent_id": "10999001",
+      "patent_title": "MXene-based PFAS adsorbent membrane",
+      "patent_abstract": "A composite adsorbent membrane comprising a Ti3C2Tx MXene layer for removing perfluorinated compounds from water.",
+      "patent_date": "2022-03-15",
+      "patent_type": "utility",
+      "patent_firstclaim": "1. A membrane comprising a two-dimensional MXene layer functionalized for PFAS capture.",
+      "assignees": [{"assignee_organization": "Acme Materials Inc"}],
+      "inventors": [{"inventor_name_last": "Silva", "inventor_name_first": "Joana"}],
+      "cpc_current": [{"cpc_group_id": "B01J20/28"}]
+    },
+    {
+      "patent_id": "10999002",
+      "patent_title": "UiO-66 MOF sorbent for perfluorinated compounds",
+      "patent_abstract": "A metal-organic framework sorbent based on UiO-66-NH2 for adsorption of PFOA and PFOS from aqueous streams.",
+      "patent_date": "2021-07-01",
+      "patent_type": "utility",
+      "patent_firstclaim": "",
+      "assignees": [{"assignee_organization": "Beta Labs LLC"}],
+      "inventors": [{"inventor_name_last": "Costa", "inventor_name_first": "Ana"}],
+      "cpc_current": [{"cpc_group_id": "B01J20/28"}]
+    }
+  ]
+}

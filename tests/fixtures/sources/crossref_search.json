@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "message": {
+    "total-results": 2,
+    "items": [
+      {
+        "DOI": "10.1021/acs.est.0c01234",
+        "title": ["PFOA adsorption on Ti3C2Tx MXene: mechanism and capacity"],
+        "abstract": "<jats:p>We investigate PFOA removal using MXene adsorbents.</jats:p>",
+        "author": [
+          {"family": "Silva", "given": "J."},
+          {"family": "Costa", "given": "R."}
+        ],
+        "container-title": ["Environmental Science & Technology"],
+        "published-print": {"date-parts": [[2023]]},
+        "type": "journal-article",
+        "URL": "https://doi.org/10.1021/acs.est.0c01234",
+        "language": "en"
+      },
+      {
+        "DOI": "10.26434/chemrxiv.2022.00001",
+        "title": ["A MOF-based approach to PFAS capture"],
+        "author": [{"family": "Lima", "given": "P."}],
+        "container-title": [],
+        "issued": {"date-parts": [[2022]]},
+        "type": "posted-content",
+        "URL": "https://doi.org/10.26434/chemrxiv.2022.00001"
+      }
+    ]
+  }
+}

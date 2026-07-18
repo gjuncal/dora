@@ -1,0 +1,6 @@
+{"session_id":"sess_test123","response":"","tier":-1}
+{"response":"Hello","tier":3}
+{"response":" world","tier":3}
+not json
+{"error":"transient warning"}
+{"response":"done","tier":3}

@@ -1,0 +1,126 @@
+
+     Program PWSCF v.7.2 starts on  15Jan2026 at 12:00: 1
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org",
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     4 processors
+
+     MPI processes distributed on     1 nodes
+     Reading input from scf.in
+
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+     G-vector sticks info
+     --------------------
+
+     bravais-lattice index     =            0
+     lattice parameter (alat)  =      18.8973  a.u.
+     unit-cell volume          =    2145.6300 (a.u.)^3
+     number of atoms/cell      =           10
+     number of atomic types    =            3
+     number of electrons       =        40.00
+     number of Kohn-Sham states=           28
+     kinetic-energy cutoff     =      60.0000  Ry
+     charge density cutoff     =     480.0000  Ry
+     scf convergence threshold =      1.0E-06
+     mixing beta               =       0.7000
+     number of iterations used =            8  plain     mixing
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=  18.897300  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (   1.000000   0.000000   0.000000 )
+               a(2) = (   0.000000   1.000000   0.000000 )
+               a(3) = (   0.000000   0.000000   1.000000 )
+
+     number of k points=     8  Gaussian smearing, width (Ry)=  0.0100
+
+                            Font used for atomic species table
+     PseudoPot. # 1 for Ti read from file:
+     PseudoPot. # 2 for C  read from file:
+     PseudoPot. # 3 for O  read from file:
+
+     total cpu time spent up to now is        1.2 secs
+
+     per-process dynamical memory:   142.3 Mb
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    60.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     total cpu time spent up to now is        3.4 secs
+
+     total energy              =    -234.12340000 Ry
+     estimated scf accuracy    <       0.15000000 Ry
+
+     iteration #  2     ecut=    60.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     total cpu time spent up to now is        5.1 secs
+
+     total energy              =    -234.55670000 Ry
+     estimated scf accuracy    <       0.02000000 Ry
+
+     iteration #  3     ecut=    60.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     total cpu time spent up to now is        6.8 secs
+
+     total energy              =    -234.56123456 Ry
+     estimated scf accuracy    <       0.00000090 Ry
+
+     iteration #  4     ecut=    60.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     total cpu time spent up to now is        8.5 secs
+
+     total energy              =    -234.56125678 Ry
+     estimated scf accuracy    <       0.00000008 Ry
+
+     iteration #  5     ecut=    60.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     total cpu time spent up to now is       10.2 secs
+
+     total energy              =    -234.56125700 Ry
+     estimated scf accuracy    <       0.00000001 Ry
+
+     convergence has been achieved in   5 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00012345    0.00023456   -0.00034567
+     atom    2 type  2   force =    -0.00045678    0.00012340    0.00056789
+     atom    3 type  3   force =     0.00098765   -0.00087654    0.00011223
+
+     Total force =     0.001580     Total SCF correction =     0.000012
+
+     entering subroutine stress ...
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=      -12.34
+       0.00012345   0.00000000   0.00000000        18.15         0.00         0.00
+       0.00000000   0.00012345   0.00000000         0.00        18.15         0.00
+       0.00000000   0.00000000   0.00012345         0.00         0.00        18.15
+
+     Writing output data file scf.save
+
+     init_run     :      1.10s CPU      1.23s WALL (       1 calls)
+     electrons    :      8.90s CPU      9.02s WALL (       1 calls)
+     forces       :      0.30s CPU      0.32s WALL (       1 calls)
+     stress       :      0.80s CPU      0.85s WALL (       1 calls)
+
+     PWSCF        :     11.10s CPU     11.42s WALL
+
+
+   This run was terminated on:  12: 0:12  15Jan2026
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

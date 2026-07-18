@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://purl.org/rss/1.0/">
+  <channel rdf:about="https://www.gov.br/example/noticias">
+    <title>Example Regulator Noticias</title>
+    <link>https://www.gov.br/example/noticias</link>
+  </channel>
+  <item rdf:about="https://www.gov.br/example/noticias/anvisa-determina-apreensao">
+    <title>Anvisa determina apreensão de medicamento Lipoland</title>
+    <link>https://www.gov.br/example/noticias/anvisa-determina-apreensao</link>
+    <description>Produto não possui registro e teve importação e uso proibidos.</description>
+    <dc:date>2026-04-24T18:05:00-03:00</dc:date>
+  </item>
+  <item rdf:about="https://www.gov.br/example/noticias/vacinas">
+    <title>Anvisa aprova atualização de vacinas contra Covid-19</title>
+    <link>https://www.gov.br/example/noticias/vacinas</link>
+    <description>Vacinas Spikevax e Comirnaty foram atualizadas para a cepa JN.1.</description>
+    <dc:date>2024-11-22T09:00:00-03:00</dc:date>
+  </item>
+</rdf:RDF>

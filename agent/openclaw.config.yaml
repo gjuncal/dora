@@ -1,0 +1,147 @@
+# OpenClaw Sub-Agent Configuration
+# Aligned with the latest stable OpenClaw release researched on 2026-04-08:
+# openclaw 2026.4.8 (released 2026-04-08).
+# Heavy lifter — boots on demand, hibernates when done.
+version: "1.0"
+
+# ── Model Tier Hierarchy ─────────────────────────────────────────────────────
+# OpenClaw selects the LOWEST capable tier for every task.
+# Tiers A→C are local (Ollama). Tiers D→E are cloud and require user approval.
+#
+# 2026-07-04: replaced with Fable-5-distilled models researched + downloaded this session
+# (see docs research + .env.local comment). All three sit in the same 9-10GB size class, so
+# there is no longer a genuinely "lightweight" first tier the way "fredrezones55/qwen3.5-opus:4b"
+# (3.4GB) was.
+#
+# WP-30 update (same day): a real role-behavior eval (12 cases x 3 models, actual chat() calls,
+# see docs/EVAL_ROLE_BEHAVIOR.md) found gemma-4-12B-agentic-v2 scored best across EVERY role
+# tested (11/12 = 92%, vs 10/12 for the other two) -- including the only correct answer to a
+# materials-science conceptual question the other two models both hallucinated on. Consolidated
+# to that ONE model for tiers A/B/C (and all four ROLE_MODELS roles) instead of splitting by
+# role/tier, since there's no meaningful size/latency penalty and it's simply the strongest
+# performer measured so far.
+#
+# WP-30: the `model:` line under each of A/B/C below is INFORMATIONAL ONLY -- picoclaw.py's
+# _load_openclaw_tiers() always overrides it from TIER_MODEL_ENV_VARS (OLLAMA_MODEL_DEV for A,
+# OLLAMA_MODEL_SCI for B/C), which are the same env vars ROLE_MODELS reads. This is the fix for a
+# real bug: the two used to be independent, and this file's `model:` strings once pointed at
+# models that were never actually downloaded, causing real 404s. Edit .env.local to change a
+# model; editing the strings below does nothing at runtime (kept only so a human skimming this
+# file can see roughly what's configured).
+
+tiers:
+  A:
+    provider: "ollama"
+    model: "hf.co/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF:Q6_K"
+    base_url: "http://localhost:11434"
+    max_context_tokens: 128000
+    ram_estimate_gb: 9.8
+    best_for: "developer first-pass reasoning, short codegen, compact tool loops"
+    enabled: true
+
+  B:
+    provider: "ollama"
+    model: "hf.co/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF:Q6_K"
+    base_url: "http://localhost:11434"
+    max_context_tokens: 128000
+    ram_estimate_gb: 9.8
+    best_for: "general local reasoning, web synthesis, longer docs, reliable tool use"
+    enabled: true
+
+  C:
+    provider: "ollama"
+    model: "hf.co/yuxinlu1/gemma-4-12B-agentic-fable5-composer2.5-v2-3.5x-tau2-GGUF:Q6_K"
+    base_url: "http://localhost:11434"
+    max_context_tokens: 128000
+    ram_estimate_gb: 9.8
+    best_for: "local fallback when cloud escalation is unavailable"
+    # Disabled for initial routing so B remains the heaviest normal local tier.
+    # Spawn fallback may still use this slot as the local last resort.
+    enabled: false
+
+  D:
+    provider: "openrouter"
+    model: "qwen/qwen3.6-plus:free"
+    # api_key: set via OPENROUTER_API_KEY env var
+    max_context_tokens: 32000
+    best_for: "complex reasoning, MAX-mode escalation, long-context tasks"
+    requires_approval: true
+
+  D_alt:
+    # Fallback if no OpenRouter key is set
+    provider: "anthropic"
+    model: "claude-haiku-4-5-20251001"
+    # api_key: set via ANTHROPIC_API_KEY env var
+    max_context_tokens: 32000
+    cost_per_1k_input_tokens: 0.00025
+    cost_per_1k_output_tokens: 0.00125
+    best_for: "cost-efficient cloud fallback (Anthropic)"
+    requires_approval: true
+
+  E:
+    provider: "anthropic"
+    model: "claude-sonnet-4-6"
+    # api_key: set via ANTHROPIC_API_KEY env var
+    max_context_tokens: 32000
+    cost_per_1k_input_tokens: 0.003
+    cost_per_1k_output_tokens: 0.015
+    best_for: "highest quality, true last resort"
+    requires_approval: true
+
+# ── Cloud Escalation Approval Settings ──────────────────────────────────────
+# Controls what happens when a task would reach Tier D or E.
+# Options: "always_ask" | "auto_approve_d" | "auto_approve_all" | "never"
+cloud_approval: "always_ask"
+
+# ── Spawn Defaults ───────────────────────────────────────────────────────────
+spawn:
+  run_timeout_seconds: 300
+  max_spawn_depth: 1
+  sandbox: true
+  # Start at lowest tier that matches complexity — never start at B if A can do it.
+  default_start_tier: "A"
+
+local_micro_swarm:
+  enabled: true
+  parallel_llm_calls: false
+  max_agents_per_task: 3
+  max_iterations: 4
+  planner_budget_tokens: 600
+  worker_budget_tokens: 1200
+  critic_budget_tokens: 500
+
+# ── Output Validation Rules ──────────────────────────────────────────────────
+validation:
+  code_tasks:
+    method: "sandbox_subprocess"    # Run in subprocess. Fail = non-zero exit or syntax error.
+  structured_data_tasks:
+    method: "json_schema"           # Validate against expected JSON/CSV schema.
+  text_tasks:
+    method: "length_check"          # Fail if outside ±50% of expected length.
+  ambiguous_tasks:
+    method: "confidence_score"      # Return to PicoClaw with score if < threshold.
+    threshold: 0.75
+
+# ── Escalation Logic ─────────────────────────────────────────────────────────
+# If validation fails at a tier, produce a new Escalation Brief and step up.
+# Escalation to Tier D or E is blocked until user approves (per cloud_approval).
+escalation:
+  on_validation_failure: "brief_and_escalate"
+  on_timeout: "brief_and_escalate"
+  on_context_overflow: "compress_and_retry_same_tier"
+  max_escalations_per_task: 3
+
+# ── Agent Definitions (by role) ───────────────────────────────────────────────
+agents:
+  material-scientist:
+    system_prompt_file: "./agent/prompts/material-scientist.md"
+    tools: ["shell", "file_read", "file_write", "web_search", "web_fetch"]
+    default_tier: "B"   # Materials tasks should skip the lightweight developer tier
+  developer:
+    system_prompt_file: "./agent/prompts/developer.md"
+    tools: ["shell", "file_read", "file_write", "web_search", "web_fetch"]
+    default_tier: "A"   # Start with Qwopus 4B, then escalate locally to Gemma 4 E4B
+  project-manager:
+    system_prompt_file: "./agent/prompts/project-manager.md"
+    tools: ["shell", "file_read", "file_write", "web_search", "web_fetch"]
+    default_tier: "B"

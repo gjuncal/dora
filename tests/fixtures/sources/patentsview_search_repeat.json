@@ -1,0 +1,18 @@
+{
+  "error": false,
+  "count": 1,
+  "total_hits": 1,
+  "patents": [
+    {
+      "patent_id": "10999001",
+      "patent_title": "MXene-based PFAS adsorbent membrane (continuation)",
+      "patent_abstract": "Continuation filing describing the same Ti3C2Tx MXene PFAS adsorbent membrane.",
+      "patent_date": "2022-03-15",
+      "patent_type": "utility",
+      "patent_firstclaim": "",
+      "assignees": [{"assignee_organization": "Acme Materials Inc"}],
+      "inventors": [{"inventor_name_last": "Silva", "inventor_name_first": "Joana"}],
+      "cpc_current": [{"cpc_group_id": "B01J20/28"}]
+    }
+  ]
+}

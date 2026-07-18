@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dora.local/contracts/v1.json",
+  "title": "Dora Contracts v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "1.0" },
+    "DoraJob": { "$ref": "#/$defs/DoraJob" },
+    "DoraEvent": { "$ref": "#/$defs/DoraEvent" },
+    "DoraApproval": { "$ref": "#/$defs/DoraApproval" },
+    "DoraNode": { "$ref": "#/$defs/DoraNode" },
+    "DoraRouterDecision": { "$ref": "#/$defs/DoraRouterDecision" },
+    "DoraResult": { "$ref": "#/$defs/DoraResult" }
+  },
+  "required": ["version"],
+  "$defs": {
+    "DoraJob": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "version", "input", "source", "intent", "role", "status", "required_capabilities", "approval_policy", "created_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "const": "1.0" },
+        "input": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["desktop", "telegram", "automation", "gateway", "worker"] },
+        "intent": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["queued", "awaiting_approval", "running", "completed", "failed", "canceled"] },
+        "required_capabilities": { "type": "array", "items": { "type": "string" } },
+        "approval_policy": { "type": "string" },
+        "preferred_node": { "type": "string" },
+        "fallbacks": { "type": "array", "items": { "type": "string" } },
+        "metadata": { "type": "object" },
+        "created_at": { "type": "integer" }
+      }
+    },
+    "DoraEvent": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "version", "job_id", "type", "timestamp", "source", "payload"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "const": "1.0" },
+        "job_id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "timestamp": { "type": "integer" },
+        "source": { "type": "string", "minLength": 1 },
+        "payload": { "type": "object" }
+      }
+    },
+    "DoraApproval": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "version", "job_id", "action", "params", "status", "requested_at", "expires_at", "source"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "const": "1.0" },
+        "job_id": { "type": "string", "minLength": 1 },
+        "action": { "type": "string", "minLength": 1 },
+        "params": { "type": "object" },
+        "status": { "enum": ["pending", "approved", "denied", "expired"] },
+        "reason": { "type": "string" },
+        "requested_at": { "type": "integer" },
+        "expires_at": { "type": "integer" },
+        "source": { "type": "string", "minLength": 1 }
+      }
+    },
+    "DoraNode": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["node_id", "role", "capabilities", "status", "label", "last_heartbeat"],
+      "properties": {
+        "node_id": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["local", "gateway", "worker", "cloud"] },
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "status": { "enum": ["online", "offline", "busy", "unknown"] },
+        "label": { "type": "string" },
+        "last_heartbeat": { "type": "integer" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "DoraRouterDecision": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["job_id", "target", "node_id", "decision_reason", "required_approvals", "fallbacks", "estimated_cost_usd"],
+      "properties": {
+        "job_id": { "type": "string", "minLength": 1 },
+        "target": { "enum": ["local", "gateway", "worker", "cloud", "queue"] },
+        "node_id": { "type": "string" },
+        "decision_reason": { "type": "string", "minLength": 1 },
+        "required_approvals": { "type": "array", "items": { "type": "string" } },
+        "fallbacks": { "type": "array", "items": { "type": "string" } },
+        "estimated_cost_usd": { "type": "number" }
+      }
+    },
+    "DoraResult": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["job_id", "success", "response", "events"],
+      "properties": {
+        "job_id": { "type": "string", "minLength": 1 },
+        "success": { "type": "boolean" },
+        "response": { "type": "string" },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/DoraEvent" } },
+        "error": { "type": "string" },
+        "provider": { "type": "string" },
+        "model": { "type": "string" }
+      }
+    }
+  }
+}

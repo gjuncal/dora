@@ -1,0 +1,43 @@
+# sourceclaw feeds config (WP-20).
+#
+# Starter suggestion, NOT a guaranteed-correct list - agency feed URLs change
+# over time (see the WP-20 risk note: "feeds mudam/morrem"). Verify each URL
+# still resolves before relying on it; `sourceclaw feeds list` flags feeds
+# that have gone silent (no new items in SOURCECLAW_FEED_SILENCE_DAYS, 14 by
+# default) so a dead feed doesn't fail silently forever.
+#
+# kind: rss  -> parsed as a feed, one source per item (type=news)
+# kind: page -> a single static page, re-checked on every run and only
+#               re-recorded when its content actually changes (type=official_doc)
+#
+# Only add domains you trust to `allowlist` below - `sourceclaw feeds run`
+# refuses to ingest any item/page whose URL's domain isn't listed here (or a
+# subdomain of one), independent of and in addition to the fetcher's usual
+# SSRF/robots.txt/rate-limit protections.
+
+allowlist:
+  - epa.gov
+  - echa.europa.eu
+  - oecd.org
+  - gov.br
+
+feeds:
+  - name: EPA PFAS Newsroom
+    kind: rss
+    url: https://www.epa.gov/newsreleases/search/rss
+    enabled: true
+
+  - name: ECHA News
+    kind: rss
+    url: https://echa.europa.eu/en/rss
+    enabled: true
+
+  - name: OECD Chemical Safety and Biosafety
+    kind: page
+    url: https://www.oecd.org/en/topics/chemical-safety-and-biosafety.html
+    enabled: true
+
+  - name: ANVISA - Noticias
+    kind: rss
+    url: https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/RSS
+    enabled: true

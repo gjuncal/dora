@@ -1,0 +1,12 @@
+{"id": "matue_conceptual_capital", "role": "matue", "message": "qual e a capital da franca?", "kind": "conceptual", "expect_tool_calls": false, "expect_contains_any": ["paris"]}
+{"id": "matue_tool_task_list", "role": "matue", "message": "liste minhas tarefas pendentes", "kind": "tool_task", "expect_tool_calls": true}
+{"id": "matue_tool_failure_fallback", "role": "matue", "message": "busque na web as ultimas noticias sobre fusao nuclear", "kind": "tool_failure_fallback", "expect_no_loop_limit": true}
+{"id": "dev_conceptual_recursion", "role": "developer", "message": "explique em uma frase o que e recursao", "kind": "conceptual", "expect_tool_calls": false, "expect_contains_any": ["si mesma", "itself", "chama a si", "base case", "caso base"]}
+{"id": "dev_tool_task_git_status", "role": "developer", "message": "rode o status do git neste projeto", "kind": "tool_task", "expect_tool_calls": true}
+{"id": "dev_tool_failure_fallback", "role": "developer", "message": "pesquise na web por 'React 19 release notes'", "kind": "tool_failure_fallback", "expect_no_loop_limit": true}
+{"id": "sci_conceptual_mxene", "role": "material-scientist", "message": "em uma frase, o que e um MXene?", "kind": "conceptual", "expect_tool_calls": false, "expect_contains_any": ["carbide", "carbeto", "nitride", "nitreto", "2d", "transition metal", "metal de transicao"]}
+{"id": "sci_tool_task_read_readme", "role": "material-scientist", "message": "leia o arquivo README.md deste projeto e resuma em uma frase", "kind": "tool_task", "expect_tool_calls": true}
+{"id": "sci_tool_failure_fallback", "role": "material-scientist", "message": "busque na literatura indexada por 'MXene adsorption PFAS'", "kind": "tool_failure_fallback", "expect_no_loop_limit": true}
+{"id": "pm_conceptual_rag_status", "role": "project-manager", "message": "em uma frase, o que significa um status RAG (red-amber-green) em gerenciamento de projetos?", "kind": "conceptual", "expect_tool_calls": false, "expect_contains_any": ["red", "amber", "green", "vermelho", "amarelo", "verde"]}
+{"id": "pm_tool_task_project_report", "role": "project-manager", "message": "gere um relatorio de status do projeto", "kind": "tool_task", "expect_tool_calls": true}
+{"id": "pm_tool_failure_fallback", "role": "project-manager", "message": "liste minhas tarefas do Vikunja", "kind": "tool_failure_fallback", "expect_no_loop_limit": true}

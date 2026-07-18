@@ -1,0 +1,127 @@
+{
+  "version": "1.2",
+  "description": "Versioned contract for NDJSON events emitted by picoclaw.py during the agentic loop. Both picoclaw.py and use-chat.ts must validate against this schema. Version must be bumped on any field addition or removal.",
+  "events": {
+    "routed": {
+      "description": "WP-28: emitted once when the matue persona delegates the message to a specialist persona. Not emitted when matue answers directly, and never emitted for an explicitly chosen (non-matue) role.",
+      "fields": {
+        "type": { "type": "string", "const": "routed" },
+        "route": { "type": "string", "enum": ["developer", "material-scientist", "project-manager"], "description": "The specialist persona matue delegated to." },
+        "reason": { "type": "string", "description": "Short human-readable reason for the delegation." }
+      },
+      "required": ["type", "route", "reason"]
+    },
+    "thinking": {
+      "description": "A token emitted by the model while it reasons (streaming).",
+      "fields": {
+        "type": { "type": "string", "const": "thinking" },
+        "response": { "type": "string", "description": "The text token or partial response." },
+        "tier": { "type": "integer", "description": "Tier that produced this token (3=local Ollama, 4=cloud)." },
+        "model": { "type": "string", "description": "Optional model name associated with this token." },
+        "agent_mode": { "type": "string", "description": "Optional orchestration mode such as swarm-lite." },
+        "swarm_phase": { "type": "string", "description": "Optional swarm-lite phase." },
+        "swarm_agent": { "type": "string", "description": "Optional swarm-lite agent name." },
+        "model_profile": { "type": "string", "description": "Optional model profile used by MAX routing." },
+        "estimated_cost_usd": { "type": "number", "description": "Optional estimated request cost in USD." }
+      },
+      "required": ["type", "response"]
+    },
+    "tool_start": {
+      "description": "Emitted immediately before a tool is executed.",
+      "fields": {
+        "type": { "type": "string", "const": "tool_start" },
+        "tool": { "type": "string", "description": "Tool name (e.g. file_read, shell)." },
+        "args": { "type": "object", "description": "Arguments passed to the tool." },
+        "iteration": { "type": "integer", "description": "Current loop iteration count." }
+      },
+      "required": ["type", "tool", "args", "iteration"]
+    },
+    "tool_result": {
+      "description": "Emitted after a safe tool completes execution.",
+      "fields": {
+        "type": { "type": "string", "const": "tool_result" },
+        "tool": { "type": "string", "description": "Tool name." },
+        "output_preview": { "type": "string", "description": "Compact preview of the tool output." },
+        "result": { "type": "object", "description": "Compact JSON-serializable tool result for frontend artifacts. Large text fields may be truncated." },
+        "success": { "type": "boolean", "description": "Whether the tool executed successfully." },
+        "iteration": { "type": "integer", "description": "Current loop iteration count." }
+      },
+      "required": ["type", "tool", "output_preview", "success"]
+    },
+    "approval_required": {
+      "description": "Emitted when a tool that needs_approval is about to run. picoclaw.py blocks on stdin waiting for the approval response.",
+      "fields": {
+        "type": { "type": "string", "const": "approval_required" },
+        "tool": { "type": "string", "description": "Tool name requiring approval." },
+        "args": { "type": "object", "description": "Arguments that will be passed to the tool." },
+        "approval_id": { "type": "string", "description": "Unique UUID for this approval request. Must be echoed back in the stdin response." },
+        "iteration": { "type": "integer", "description": "Current loop iteration count." }
+      },
+      "required": ["type", "tool", "args", "approval_id", "iteration"]
+    },
+    "approval_response": {
+      "description": "Written to picoclaw.py stdin by the frontend in response to approval_required.",
+      "fields": {
+        "approved": { "type": "boolean", "description": "Whether the user approved the action." },
+        "approval_id": { "type": "string", "description": "Must match the approval_id from the approval_required event." }
+      },
+      "required": ["approved", "approval_id"]
+    },
+    "steering": {
+      "description": "Written to picoclaw.py stdin by the frontend to steer the current run without changing the prompt.",
+      "fields": {
+        "type": { "type": "string", "const": "steering" },
+        "action": {
+          "type": "string",
+          "enum": ["stop", "read_only", "no_shell", "use_local", "use_max"],
+          "description": "Requested steering action for the active process."
+        }
+      },
+      "required": ["type", "action"]
+    },
+    "tool_blocked": {
+      "description": "Emitted when a tool is blocked by security policy.",
+      "fields": {
+        "type": { "type": "string", "const": "tool_blocked" },
+        "tool": { "type": "string", "description": "Tool name that was blocked." },
+        "reason": { "type": "string", "description": "Human-readable reason for the block." },
+        "iteration": { "type": "integer", "description": "Current loop iteration count." }
+      },
+      "required": ["type", "tool", "reason"]
+    },
+    "escalating": {
+      "description": "Emitted when the loop decides to escalate to a higher tier model.",
+      "fields": {
+        "type": { "type": "string", "const": "escalating" },
+        "from_tier": { "type": "integer", "description": "Tier being left." },
+        "to_tier": { "type": "integer", "description": "Tier being entered." },
+        "reason": { "type": "string", "description": "Human-readable escalation reason." }
+      },
+      "required": ["type", "from_tier", "to_tier", "reason"]
+    },
+    "loop_limit_reached": {
+      "description": "Emitted when the agentic loop hits max_tool_iterations without reaching a final response.",
+      "fields": {
+        "type": { "type": "string", "const": "loop_limit_reached" },
+        "max": { "type": "integer", "description": "The max_tool_iterations limit that was reached." }
+      },
+      "required": ["type", "max"]
+    },
+    "final": {
+      "description": "Emitted once when the model produces a final response with no more tool_calls.",
+      "fields": {
+        "type": { "type": "string", "const": "final" },
+        "response": { "type": "string", "description": "The complete final response text." },
+        "tier": { "type": "integer", "description": "Tier that produced the final response." },
+        "provider": { "type": "string", "description": "Optional provider that produced the final response." },
+        "model": { "type": "string", "description": "Model name used for the final response." },
+        "agent_mode": { "type": "string", "description": "Optional orchestration mode such as swarm-lite." },
+        "swarm_decision": { "type": "string", "description": "Optional swarm-lite critic decision." },
+        "model_profile": { "type": "string", "description": "Optional model profile used by MAX routing." },
+        "estimated_cost_usd": { "type": "number", "description": "Optional estimated request cost in USD." },
+        "iterations": { "type": "integer", "description": "Total number of agentic loop iterations used." }
+      },
+      "required": ["type", "response", "tier"]
+    }
+  }
+}

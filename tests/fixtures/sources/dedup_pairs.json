@@ -1,0 +1,54 @@
+{
+  "doi_exact_duplicate": {
+    "description": "Same work discovered via two connectors with a cosmetically different DOI string (case + doi.org prefix) - must collapse to one row at insert time (WP-18 minimal cascade), not WP-21's job.",
+    "a": {
+      "title": "Selective PFOA capture by amine-functionalized UiO-66-NH2",
+      "doi": "10.1021/acs.est.2c04567",
+      "year": 2022,
+      "authors": ["Almeida, R.", "Ferreira, T."],
+      "venue": "Environmental Science & Technology",
+      "connector": "crossref"
+    },
+    "b": {
+      "title": "Selective PFOA capture by amine-functionalized UiO-66-NH2",
+      "doi": "HTTPS://DOI.ORG/10.1021/ACS.EST.2C04567",
+      "year": 2022,
+      "authors": ["Almeida, R.", "Ferreira, T."],
+      "venue": "Environmental Science & Technology",
+      "connector": "openalex"
+    }
+  },
+  "title_variant_near_dup": {
+    "description": "Two distinct records (different DOIs, e.g. an erratum/re-submission) sharing near-identical wording - Jaccard >= 0.9 over title+abstract shingles, but must only be a human-review suggestion, never auto-superseded.",
+    "a": {
+      "title": "Adsorption of PFOA on Ti3C2 MXene surfaces",
+      "abstract": "This study investigates the adsorption mechanism of perfluorooctanoic acid molecules onto functionalized two dimensional MXene nanosheets under varying pH and ionic strength conditions using density functional theory calculations and experimental batch adsorption isotherms to characterize binding energy and capacity",
+      "doi": "10.1039/d2en-near-a",
+      "year": 2021,
+      "authors": ["Rocha, M."]
+    },
+    "b": {
+      "title": "Adsorption of PFOA on Ti3C2 MXene surfaces",
+      "abstract": "This study investigates the adsorption mechanism of perfluorooctanoic acid molecules onto functionalized two dimensional MXene nanosheets under varying pH and ionic strength conditions using density functional theory calculations and experimental batch adsorption isotherms to characterize binding energy and uptake",
+      "doi": "10.1039/d2en-near-b",
+      "year": 2021,
+      "authors": ["Rocha, M."]
+    }
+  },
+  "preprint_published": {
+    "description": "Same work as an arXiv preprint and its later publisher record - must be linked as superseded (preprint side), never fused into one row.",
+    "preprint": {
+      "title": "Machine-learned interatomic potentials for MXene-PFAS interfaces",
+      "doi": "10.48550/arXiv.2205.09931",
+      "year": 2022,
+      "authors": ["Nakamura, H.", "Silva, J."]
+    },
+    "published": {
+      "title": "Machine-learned interatomic potentials for MXene-PFAS interfaces",
+      "doi": "10.1038/s41524-022-00891-3",
+      "year": 2022,
+      "authors": ["Nakamura, H.", "Silva, J."],
+      "venue": "npj Computational Materials"
+    }
+  }
+}

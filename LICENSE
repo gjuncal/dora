@@ -1,0 +1,30 @@
+Dora — Source-Available Portfolio License
+
+Copyright (c) 2026 Guilherme Juncal. All rights reserved.
+
+This repository is published for portfolio and demonstration purposes: to let
+readers inspect, run, and evaluate the code as a sample of engineering work
+in Rust, Python, TypeScript, machine learning, data collection, and computational
+science. It is not open-source software.
+
+Permission is granted, free of charge, to any person obtaining a copy of this
+software and associated documentation (the "Software"), to view, run, and
+modify the Software for personal, educational, and evaluation purposes,
+subject to the following conditions:
+
+1. The Software, in original or modified form, may NOT be used for commercial
+   purposes, distributed as part of a commercial product or service, or
+   sublicensed, without prior written permission from the copyright holder.
+2. The Software may NOT be redistributed, published, or re-hosted (as a whole
+   or in substantial part) outside of forking/cloning this repository for the
+   personal, educational, and evaluation purposes above.
+3. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+4. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+   FROM THE USE OF THE SOFTWARE.
+
+For licensing inquiries (commercial use, redistribution, or collaboration),
+contact the copyright holder directly.

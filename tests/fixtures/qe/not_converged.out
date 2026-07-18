@@ -1,0 +1,79 @@
+
+     Program PWSCF v.7.2 starts on  15Jan2026 at 13:00: 1
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+          URL http://www.quantum-espresso.org",
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     4 processors
+
+     bravais-lattice index     =            0
+     lattice parameter (alat)  =      18.8973  a.u.
+     unit-cell volume          =    2145.6300 (a.u.)^3
+     number of atoms/cell      =           10
+     number of atomic types    =            3
+     number of electrons       =        40.00
+     number of Kohn-Sham states=           28
+     kinetic-energy cutoff     =      40.0000  Ry
+     charge density cutoff     =     320.0000  Ry
+     scf convergence threshold =      1.0E-06
+     mixing beta               =       0.3000
+
+     number of k points=     8  Gaussian smearing, width (Ry)=  0.0100
+
+     PseudoPot. # 1 for Ti read from file:
+     PseudoPot. # 2 for C  read from file:
+     PseudoPot. # 3 for O  read from file:
+
+     total cpu time spent up to now is        1.1 secs
+
+     Self-consistent Calculation
+
+     Warning: card &IONS ignored, not implemented in this driver
+
+     iteration #  1     ecut=    40.00 Ry     beta= 0.30
+     total cpu time spent up to now is        2.5 secs
+
+     total energy              =    -230.11110000 Ry
+     estimated scf accuracy    <       0.55000000 Ry
+
+     iteration #  2     ecut=    40.00 Ry     beta= 0.30
+     total cpu time spent up to now is        3.9 secs
+
+     total energy              =    -231.22220000 Ry
+     estimated scf accuracy    <       0.48000000 Ry
+
+     iteration #  3     ecut=    40.00 Ry     beta= 0.30
+     total cpu time spent up to now is        5.3 secs
+
+     total energy              =    -229.98760000 Ry
+     estimated scf accuracy    <       0.51000000 Ry
+
+     iteration #  4     ecut=    40.00 Ry     beta= 0.30
+     total cpu time spent up to now is        6.7 secs
+
+     total energy              =    -230.65430000 Ry
+     estimated scf accuracy    <       0.49000000 Ry
+
+     iteration #  5     ecut=    40.00 Ry     beta= 0.30
+     total cpu time spent up to now is        8.1 secs
+
+     total energy              =    -230.11230000 Ry
+     estimated scf accuracy    <       0.50000000 Ry
+
+     convergence NOT achieved after   5 iterations: stopping
+
+     init_run     :      1.05s CPU      1.15s WALL (       1 calls)
+     electrons    :      6.90s CPU      7.02s WALL (       1 calls)
+
+     PWSCF        :      7.95s CPU      8.17s WALL
+
+
+   This run was terminated on:  13: 0: 9  15Jan2026
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

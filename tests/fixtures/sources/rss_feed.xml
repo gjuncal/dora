@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>EPA Newsroom</title>
+    <link>https://www.epa.gov/newsreleases</link>
+    <item>
+      <title>EPA Announces New PFAS Drinking Water Standard</title>
+      <link>https://www.epa.gov/newsreleases/epa-announces-new-pfas-standard</link>
+      <description>The EPA finalized a new maximum contaminant level for PFOA and PFOS in drinking water.</description>
+      <pubDate>Mon, 15 Apr 2024 12:00:00 GMT</pubDate>
+      <guid>https://www.epa.gov/newsreleases/epa-announces-new-pfas-standard</guid>
+    </item>
+    <item>
+      <title>EPA Awards Grant for MXene Adsorbent Research</title>
+      <link>https://www.epa.gov/newsreleases/epa-awards-grant-mxene-research</link>
+      <description>A research grant was awarded to study MXene-based adsorbents for PFAS removal from groundwater.</description>
+      <pubDate>Wed, 01 May 2024 09:30:00 GMT</pubDate>
+      <guid>https://www.epa.gov/newsreleases/epa-awards-grant-mxene-research</guid>
+    </item>
+  </channel>
+</rss>

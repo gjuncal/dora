@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "description": "Permission profiles for WP-06 (risk-based tool policy). JSON instead of YAML on purpose: agent/tool-schemas.json is already the single JSON source both scripts/picoclaw_core/safety/policy.py and src/lib/agent/tool-registry.ts read directly, and this file must be read the same way by both sides without a YAML parser dependency on the frontend.",
+  "risk_categories": [
+    "read",
+    "write_scoped",
+    "write_global",
+    "shell",
+    "network",
+    "email_send",
+    "browser",
+    "credentials",
+    "destructive",
+    "remote"
+  ],
+  "always_hard_deny": ["credentials"],
+  "always_needs_approval": ["destructive"],
+  "profiles": {
+    "read_only": {
+      "read": "allow",
+      "write_scoped": "deny",
+      "write_global": "deny",
+      "shell": "deny",
+      "network": "deny",
+      "email_send": "deny",
+      "browser": "deny",
+      "credentials": "deny",
+      "destructive": "deny",
+      "remote": "deny"
+    },
+    "research": {
+      "read": "allow",
+      "write_scoped": "deny",
+      "write_global": "deny",
+      "shell": "deny",
+      "network": "allow",
+      "email_send": "deny",
+      "browser": "ask",
+      "credentials": "deny",
+      "destructive": "deny",
+      "remote": "deny"
+    },
+    "dev": {
+      "read": "allow",
+      "write_scoped": "ask",
+      "write_global": "ask",
+      "shell": "ask",
+      "network": "allow",
+      "email_send": "ask",
+      "browser": "ask",
+      "credentials": "deny",
+      "destructive": "ask",
+      "remote": "ask"
+    },
+    "admin": {
+      "read": "allow",
+      "write_scoped": "ask",
+      "write_global": "ask",
+      "shell": "ask",
+      "network": "allow",
+      "email_send": "ask",
+      "browser": "ask",
+      "credentials": "deny",
+      "destructive": "ask",
+      "remote": "ask"
+    }
+  }
+}

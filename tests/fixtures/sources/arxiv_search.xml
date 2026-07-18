@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/2301.00001v1</id>
+    <title>DFT study of PFAS defect binding on MXene surfaces</title>
+    <summary>We use DFT to study anion hydration and defect sites relevant to PFAS binding on MXene.</summary>
+    <published>2023-01-05T00:00:00Z</published>
+    <author><name>C. Alves</name></author>
+    <author><name>D. Reis</name></author>
+    <link href="http://arxiv.org/abs/2301.00001v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2301.00001v1" rel="related" type="application/pdf"/>
+  </entry>
+</feed>

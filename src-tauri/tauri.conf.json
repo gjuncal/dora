@@ -1,0 +1,63 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Dora",
+  "version": "0.1.0",
+  "identifier": "com.toneclaw.app",
+  "build": {
+    "frontendDist": "../out",
+    "devUrl": "http://127.0.0.1:3060",
+    "beforeDevCommand": "npm run dev -- --hostname 127.0.0.1 --port 3060",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Dora",
+        "width": 1280,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "resources": {
+      "../agent/tool-schemas.json": "agent/tool-schemas.json",
+      "../agent/permission-profiles.json": "agent/permission-profiles.json",
+      "../agent/picoclaw.config.yaml": "agent/picoclaw.config.yaml",
+      "../agent/openclaw.config.yaml": "agent/openclaw.config.yaml",
+      "../agent/model-profiles.yaml": "agent/model-profiles.yaml",
+      "../agent/env.defaults": "agent/env.defaults",
+      "../agent/prompts/": "agent/prompts",
+      "../agent/evals/": "agent/evals",
+      "../agent/dora-contracts/": "agent/dora-contracts"
+    },
+    "externalBin": [
+      "binaries/picoclaw",
+      "binaries/vja",
+      "binaries/gogcli",
+      "binaries/minirag",
+      "binaries/bibmatrix",
+      "binaries/sourceclaw",
+      "binaries/dpdispatcher",
+      "binaries/tuneclaw"
+    ]
+  }
+}

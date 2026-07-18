@@ -1,0 +1,130 @@
+﻿# PicoClaw Watchman Configuration
+version: "1.0"
+name: "toneclaw-watchman"
+
+# â”€â”€ LLM Provider (Tier 3 â€” local Ollama) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# PicoClaw uses Ollama for Tier 3 inference only.
+# Tiers 0â€“2 never hit the LLM.
+llm:
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  model: "hf.co/empero-ai/Qwable-9B-Claude-Fable-5-GGUF:Q8_0"
+  # General local model. Use a developer-specific override for lighter coding tiers.
+  temperature: 0.7
+  max_tokens: 4096
+
+# â”€â”€ MAX mode providers (cloud failover chain) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# Activated when the user toggles MAX mode in the chat input bar.
+# Bypasses all tier routing and calls cloud providers in order.
+max_mode:
+  providers: ["openrouter", "gemini"]
+  base_url: "https://openrouter.ai/api/v1"
+  model: "qwen/qwen3.6-plus:free"
+  fallback_model: "gemini-2.5-flash"
+  max_context_tokens: 32000
+  # keys: OPENROUTER_API_KEY and/or GOOGLE_API_KEY in .env.local
+
+# ── Agentic Loop Limits (Etapa C) ────────────────────────────────────────────
+tiers:
+  tier3:
+    max_tool_iterations: 10
+    max_tools_per_iteration: 5
+    tool_timeout_seconds: 75
+    # WP-29: after this many consecutive tool-call failures (e.g. a dead SearXNG/minirag
+    # sidecar), the loop drops tools from the next request and forces a final answer from the
+    # model's own knowledge instead of looping until max_tool_iterations.
+    max_consecutive_tool_failures: 3
+
+# â”€â”€ Internal Routing Tiers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+routing:
+  tier_0:
+    description: "Instant reply â€” pure Python, no model"
+    max_response_ms: 50
+    patterns:
+      - "time/date queries"
+      - "ping/hello"
+      - "version queries"
+
+  tier_1:
+    description: "Structured data lookup â€” local files, no model"
+    max_response_ms: 500
+    sources:
+      - "calendar (gogcli)"
+      - "tasks (vja)"
+      - "git log"
+
+  tier_2:
+    description: "Tiny ML intent classification (future: spaCy en_core_web_sm)"
+    max_response_ms: 200
+    ram_budget_mb: 50
+    enabled: false   # Enable once spaCy model is installed
+
+  tier_3:
+    description: "Ollama inference â€” last local resort before escalating to OpenClaw"
+    model: "hf.co/empero-ai/Qwable-9B-Claude-Fable-5-GGUF:Q8_0"
+    max_context_tokens: 128000
+
+# â”€â”€ Escalation to OpenClaw â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+escalation:
+  enabled: true
+  openclaw_config: "./agent/openclaw.config.yaml"
+  # Conditions that trigger waking OpenClaw
+  triggers:
+    - condition: "message_length > 2000"
+    - condition: "contains_code_review"
+    - condition: "requires_multi_step_reasoning"
+    - condition: "domain == 'material-scientist' && complexity > 3"
+  # Escalation Brief is mandatory before any escalation â€” see AGENTS.md
+  require_escalation_brief: true
+
+# â”€â”€ Tools available to PicoClaw â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+tools:
+  - name: "shell"
+    description: "Execute shell commands to interact with CLI tools"
+    enabled: true
+  - name: "file_read"
+    description: "Read local files"
+    enabled: true
+  - name: "file_write"
+    description: "Write to local files (memory storage)"
+    enabled: true
+  - name: "web_search"
+    description: "Search the web for information"
+    enabled: true
+    provider: "searxng"
+    base_url_env: "SEARXNG_URL"
+  - name: "web_fetch"
+    description: "Fetch and extract readable text from public web pages"
+    enabled: true
+    extractor: "scrapling"
+
+# â”€â”€ Memory â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+memory:
+  type: "markdown"
+  path: "./agent/memory/"
+
+# â”€â”€ History â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+history:
+  path: "./agent/history/"
+  format: "jsonl"
+  max_turns_in_context: 10
+
+# â”€â”€ Routing Log (SQLite) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# Every routing decision is logged for analytics and cost optimization.
+routing_log:
+  enabled: true
+  path: "./agent/routing.db"
+  # Schema: id, timestamp, task_summary, pico_tier_used, openclaw_tier_used,
+  #         tokens_in, tokens_out, duration_ms, cost_estimate, success, escalation_reason
+
+# â”€â”€ Task Queue â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+task_queue:
+  urgent_threshold_minutes: 0       # Wake OpenClaw immediately
+  normal_timeout_minutes: 60        # Process within current session
+  batch_window: "overnight"         # When to process low-priority batches
+  batch_window_start: "22:00"
+  batch_window_end: "07:00"
+
+# â”€â”€ Cron â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+cron: []
+

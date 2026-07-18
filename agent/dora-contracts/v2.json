@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dora.local/contracts/v2.json",
+  "title": "Dora Contracts v2 (adds DoraTask/DoraTaskStep on top of v1.json, which stays intact)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": "2.0" },
+    "DoraTask": { "$ref": "#/$defs/DoraTask" },
+    "DoraTaskStep": { "$ref": "#/$defs/DoraTaskStep" }
+  },
+  "required": ["version"],
+  "$defs": {
+    "DoraTaskStep": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "description", "tool", "tool_args", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "description": "Empty string means a no-op/manual checkpoint step." },
+        "tool_args": { "type": "object" },
+        "status": { "enum": ["pending", "running", "awaiting_approval", "completed", "failed", "canceled"] },
+        "result": { "type": ["object", "null"] },
+        "approval_id": { "type": ["string", "null"] },
+        "error": { "type": "string" },
+        "started_at": { "type": ["integer", "null"] },
+        "completed_at": { "type": ["integer", "null"] }
+      }
+    },
+    "DoraTask": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "version", "goal", "project", "role", "permission_profile", "status", "steps", "current_step_index", "created_at", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "const": "2.0" },
+        "goal": { "type": "string", "minLength": 1 },
+        "project": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "permission_profile": { "type": "string", "minLength": 1, "description": "References a WP-06 agent/permission-profiles.json profile name." },
+        "status": { "enum": ["draft", "planned", "running", "blocked", "completed", "failed", "canceled"] },
+        "steps": { "type": "array", "items": { "$ref": "#/$defs/DoraTaskStep" } },
+        "current_step_index": { "type": "integer", "minimum": 0 },
+        "created_at": { "type": "integer" },
+        "updated_at": { "type": "integer" },
+        "metadata": { "type": "object" }
+      }
+    }
+  }
+}
